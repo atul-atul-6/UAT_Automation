@@ -1,0 +1,22 @@
+{
+  "name": "UAT Automation (Codespaces, local-dev login)",
+  "dockerComposeFile": "docker-compose.yml",
+  "service": "app",
+  "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
+
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": {
+      "label": "UAT Automation App",
+      "onAutoForward": "openPreview"
+    }
+  },
+
+  "postCreateCommand": "cp .env.codespaces .env && npm install && npx playwright install --with-deps chromium && yes | npx drizzle-kit push",
+
+  "customizations": {
+    "vscode": {
+      "extensions": ["dbaeumer.vscode-eslint", "esbenp.prettier-vscode"]
+    }
+  }
+}
